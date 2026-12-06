@@ -1,0 +1,2 @@
+[functions.tiktok-events]
+verify_jwt = false

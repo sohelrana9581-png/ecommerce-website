@@ -1202,3 +1202,14 @@ img{max-width:100%}
  .modal.order-detail-modal .order-edit-form .modal-actions{bottom:-16px;display:grid;grid-template-columns:1fr}
  .modal.order-detail-modal .order-save-button{width:100%;min-width:0}
 }
+
+/* Bigger product description and trust-card text (owner request) */
+.product-page-premium .premium-description .description-heading h2{font-size:26px!important}
+.product-page-premium .premium-description p,.product-page-premium .premium-description li{font-size:16.5px!important;line-height:1.75!important}
+.product-page-premium .trust-cards b{font-size:22px}
+.product-page-premium .trust-cards strong{font-size:13px}
+.product-page-premium .trust-cards small{font-size:11.5px}
+@media(max-width:720px){
+ .product-page-premium .premium-description .description-heading h2{font-size:23px!important}
+ .product-page-premium .premium-description p,.product-page-premium .premium-description li{font-size:15.5px!important;line-height:1.7!important}
+}

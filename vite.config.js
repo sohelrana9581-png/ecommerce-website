@@ -9,7 +9,7 @@ export default defineConfig({
       transform(code, id) {
         const normalized = id.replaceAll("\\", "/");
         if (normalized.endsWith("/src/admin.jsx")) {
-          return { code: `import "./admin-orders-premium.css";\nimport "./premium-ui.css";\n${code}`, map: null };
+          return { code: `import "./admin-orders-premium.css";\nimport "./admin-orders-zoom.css";\nimport "./premium-ui.css";\n${code}`, map: null };
         }
         if (normalized.endsWith("/src/main.jsx")) {
           return { code: `${code}\nimport "./premium-ui.css";`, map: null };
@@ -17,4 +17,19 @@ export default defineConfig({
       },
     },
   ],
+  build: {
+    target: "es2020",
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules/react") || id.includes("node_modules/react-dom") || id.includes("node_modules/scheduler")) {
+            return "vendor-react";
+          }
+          if (id.includes("node_modules/@supabase")) {
+            return "vendor-supabase";
+          }
+        },
+      },
+    },
+  },
 });

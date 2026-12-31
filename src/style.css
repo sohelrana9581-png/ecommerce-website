@@ -1213,3 +1213,16 @@ img{max-width:100%}
  .product-page-premium .premium-description .description-heading h2{font-size:23px!important}
  .product-page-premium .premium-description p,.product-page-premium .premium-description li{font-size:15.5px!important;line-height:1.7!important}
 }
+
+/* Product gallery: fill the frame (owner request 2026-12-31).
+   Product photos are mostly portrait (Titan navy 3:4, Signature 4:5,
+   Rope Belt ~0.89). A square frame with object-fit:contain left large
+   blank bars on both sides. A 4/5 portrait frame with cover fills the
+   frame edge-to-edge with only minimal cropping for every product. */
+.product-page-premium .premium-gallery{overflow:hidden}
+.product-page-premium .premium-main-image{width:100%;aspect-ratio:4/5;max-height:760px;object-fit:cover;object-position:center;background:#eceae4}
+.product-page-premium .thumbs button{padding:0}
+.product-page-premium .thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:720px){
+ .product-page-premium .premium-main-image{aspect-ratio:4/5;max-height:72vh;object-fit:cover}
+}

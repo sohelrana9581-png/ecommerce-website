@@ -89,12 +89,16 @@ function findStats(root) {
     const d = num(x?.total_delivered ?? x?.total_delivered_orders ?? x?.delivered ?? x?.successful ?? x?.delivered_count);
     const c = num(x?.total_cancelled ?? x?.total_cancel ?? x?.cancelled ?? x?.cancelled_count ?? x?.returned ?? x?.total_returned);
     const r = num(x?.delivery_ratio ?? x?.success_ratio ?? x?.success_rate ?? x?.delivery_rate);
+    const cr = num(x?.cancellation_ratio ?? x?.cancelled_ratio ?? x?.return_ratio);
     const ratio = x?.delivery_ratio !== undefined || x?.success_ratio !== undefined;
-    if (t !== undefined || d !== undefined || c !== undefined || r !== undefined) return {
+    if (t !== undefined || d !== undefined || c !== undefined || r !== undefined || cr !== undefined) return {
       t: t ?? 0,
       d: d ?? 0,
       c: c ?? 0,
       r,
+      cr,
+      volume: x?.volume_range !== undefined && x?.volume_range !== null ? String(x.volume_range) : (x?.volume_band ? String(x.volume_band) : null),
+      reports: num(x?.total_reports ?? x?.total_fraud_reports) ?? null,
       ratio
     };
     return null;
@@ -299,11 +303,14 @@ Deno.serve(async (req)=>{
           delivered: Number(cached.delivered || 0),
           cancelled: Number(cached.cancelled || 0),
           success_rate: Number(cached.success_rate || 0),
+          cancelled_rate: cached.cancelled_rate === null || cached.cancelled_rate === undefined ? null : Number(cached.cancelled_rate),
+          parcel_volume: cached.parcel_volume ?? null,
+          total_reports: cached.total_reports === null || cached.total_reports === undefined ? null : Number(cached.total_reports),
           cached: true,
           stale,
           checked_at: cached.checked_at
         });
-      if (cacheFresh) return json(cachedPayload(false));
+      if (cacheFresh && cached.cancelled_rate !== null && cached.cancelled_rate !== undefined) return json(cachedPayload(false));
       if (retryAt > now) {
         if (checkedAt > 0) return json(cachedPayload(true));
         return json({
@@ -329,6 +336,9 @@ Deno.serve(async (req)=>{
           delivered,
           cancelled,
           success_rate: Number(rate.toFixed(2)),
+          cancelled_rate: s.cr === undefined || s.cr === null ? null : Number(Number(s.cr).toFixed(2)),
+          parcel_volume: s.volume ?? null,
+          total_reports: s.reports ?? null,
           source: r.base,
           cached: false
         };
@@ -338,6 +348,9 @@ Deno.serve(async (req)=>{
           delivered,
           cancelled,
           success_rate: stats.success_rate,
+          cancelled_rate: stats.cancelled_rate,
+          parcel_volume: stats.parcel_volume,
+          total_reports: stats.total_reports,
           checked_at: new Date().toISOString(),
           last_error: null,
           retry_after: null,

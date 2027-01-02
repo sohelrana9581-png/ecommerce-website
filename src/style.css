@@ -1279,6 +1279,29 @@ img{max-width:100%}
  .product-page-premium .rope-combo-offer:before,.product-page-premium .rope-combo-imgs img,.product-page-premium .rope-combo-imgs img.rope-combo-watch-img{animation:none}
 }
 
+/* Combo panel premium animation polish (owner: user-friendly, better animation) */
+.product-page-premium .rope-combo-card{transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.product-page-premium .rope-combo-card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 20px 40px rgba(217,180,92,.5)}
+.product-page-premium .rope-combo-card:active{transform:scale(.985)}
+.product-page-premium .rope-combo-card:focus-visible{outline:3px solid #f3d98b;outline-offset:3px}
+.product-page-premium .rope-combo-imgs img.rope-combo-watch-img{animation:ropeComboSlide .85s cubic-bezier(.22,.61,.36,1),ropeComboFloat 5s ease-in-out infinite;will-change:opacity,transform}
+@keyframes ropeComboSlide{from{opacity:0;transform:translateX(20px) scale(1.07)}to{opacity:1;transform:translateX(0) scale(1)}}
+.product-page-premium .rope-combo-dots{display:flex;justify-content:center;gap:6px;min-height:8px}
+.product-page-premium .rope-combo-dots span{width:7px;height:7px;border-radius:999px;background:#d8dee9;transition:width .35s ease,background .35s ease}
+.product-page-premium .rope-combo-dots span.active{width:20px;background:linear-gradient(90deg,#d9b45c,#0f7a4d)}
+.product-page-premium .rope-combo-cta{position:relative;overflow:hidden;transition:filter .25s ease,box-shadow .25s ease,transform .25s ease}
+.product-page-premium .rope-combo-card:hover .rope-combo-cta{filter:brightness(1.08);box-shadow:0 14px 28px rgba(15,122,77,.45)}
+.product-page-premium .rope-combo-card:active .rope-combo-cta{transform:scale(.98)}
+.product-page-premium .rope-combo-cta:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s ease;pointer-events:none}
+.product-page-premium .rope-combo-card:hover .rope-combo-cta:after{transform:translateX(130%)}
+.product-page-premium .rope-combo-kicker{animation:ropeComboPulse 2.8s ease-in-out infinite}
+@keyframes ropeComboPulse{0%,100%{box-shadow:0 0 0 0 rgba(243,217,139,.45)}50%{box-shadow:0 0 0 7px rgba(243,217,139,0)}}
+@media(prefers-reduced-motion:reduce){
+ .product-page-premium .rope-combo-card,.product-page-premium .rope-combo-cta,.product-page-premium .rope-combo-dots span{transition:none}
+ .product-page-premium .rope-combo-kicker,.product-page-premium .rope-combo-imgs img.rope-combo-watch-img{animation:none}
+ .product-page-premium .rope-combo-card:hover,.product-page-premium .rope-combo-card:active{transform:none}
+}
+
 /* Cart combo dual thumbnails: Rope Belt + watch side by side */
 .cart-thumbs{display:flex;gap:6px;align-items:center}
 .cart-item-combo{grid-template-columns:122px minmax(0,1fr) auto auto!important}

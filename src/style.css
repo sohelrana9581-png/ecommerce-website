@@ -1342,3 +1342,12 @@ img{max-width:100%}
  .product-page-premium .gallery-dots button.is-active span{animation:none;width:100%}
  .product-page-premium .thumbs button{transition:none}
 }
+
+/* New year combo offer clarity polish */
+.product-page-premium .rope-combo-kicker{font-size:14px;padding:7px 16px;letter-spacing:.01em}
+.product-page-premium .rope-combo-head h2{font-size:23px}
+.product-page-premium .rope-combo-head p b{color:#f3d98b}
+.product-page-premium .rope-combo-price{flex-wrap:wrap;align-items:center}
+.product-page-premium .rope-combo-price strong{font-size:30px}
+.product-page-premium .rope-combo-save{padding:4px 10px;border-radius:999px;background:#e7f6ee;color:#0f7a4d;font-size:12.5px;font-weight:900;border:1px solid #bfe6d2}
+@media(max-width:720px){.product-page-premium .rope-combo-head h2{font-size:20px}.product-page-premium .rope-combo-kicker{font-size:13px}}

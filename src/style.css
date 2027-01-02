@@ -1311,3 +1311,34 @@ img{max-width:100%}
  .cart-item-combo{grid-template-columns:106px minmax(0,1fr) auto!important}
  .cart-thumbs-dual img{width:50px!important;height:50px!important}
 }
+
+/* Product gallery premium animation (owner request 2027-01-02:
+   "agula o animation dau" on the red-boxed Rope Belt gallery).
+   Auto-rotate 3.5s crossfade/slide, subtle Ken Burns zoom,
+   progress dots, hover pause+zoom, swipe, reduced-motion safe.
+   Whole photo stays visible: object-fit contain, 1/1 frame. */
+.product-page-premium .gallery-stage{position:relative;width:100%;aspect-ratio:1/1;max-height:640px;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:22px;box-shadow:0 25px 65px rgba(17,24,39,.09);touch-action:pan-y}
+.product-page-premium .gallery-stage .gallery-slide{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;background:#fff;border:none;border-radius:0;opacity:0;transform:translateX(26px) scale(1.015);transition:opacity .85s ease,transform .85s cubic-bezier(.22,.61,.36,1);pointer-events:none;will-change:opacity,transform}
+.product-page-premium .gallery-stage .gallery-slide.is-active{opacity:1;transform:translateX(0) scale(1);z-index:1;animation:galleryKenBurns 3.5s ease-out forwards}
+@keyframes galleryKenBurns{from{transform:scale(1)}to{transform:scale(1.045)}}
+.product-page-premium .gallery-stage:hover .gallery-slide.is-active{animation-play-state:paused}
+.product-page-premium .gallery-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;display:flex;gap:6px;padding:6px 8px;border-radius:99px;background:rgba(17,24,39,.28);backdrop-filter:blur(8px)}
+.product-page-premium .gallery-dots button{position:relative;width:8px;height:8px;padding:0;border-radius:99px;background:rgba(255,255,255,.45);overflow:hidden;transition:width .45s ease,background .45s ease;cursor:pointer}
+.product-page-premium .gallery-dots button.is-active{width:26px;background:rgba(255,255,255,.35)}
+.product-page-premium .gallery-dots button span{position:absolute;inset:0;width:0;border-radius:99px;background:linear-gradient(90deg,#f5c451,#e8a33d)}
+.product-page-premium .gallery-dots button.is-active span{animation:galleryDotProgress 3.5s linear forwards}
+.product-page-premium .gallery-stage.is-paused .gallery-dots button.is-active span{animation-play-state:paused}
+@keyframes galleryDotProgress{from{width:0}to{width:100%}}
+.product-page-premium .thumbs button{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.product-page-premium .thumbs button:hover{transform:translateY(-2px)}
+.product-page-premium .thumbs button.active-thumb{border:2px solid #b88a44!important;box-shadow:0 8px 20px rgba(184,138,68,.28);transform:translateY(-2px)}
+@media(max-width:720px){
+ .product-page-premium .gallery-stage{max-height:92vw;border-radius:18px}
+ .product-page-premium .gallery-dots{bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .product-page-premium .gallery-stage .gallery-slide{transition:none;transform:none}
+ .product-page-premium .gallery-stage .gallery-slide.is-active{animation:none}
+ .product-page-premium .gallery-dots button.is-active span{animation:none;width:100%}
+ .product-page-premium .thumbs button{transition:none}
+}

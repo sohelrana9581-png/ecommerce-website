@@ -1273,8 +1273,10 @@ img{max-width:100%}
  .product-page-premium .rope-combo-cards{grid-template-columns:1fr}
  .product-page-premium .rope-combo-imgs img{height:132px}
 }
+.product-page-premium .rope-combo-imgs img.rope-combo-watch-img{animation:ropeComboFade .7s ease-in-out,ropeComboFloat 4.5s ease-in-out infinite}
+@keyframes ropeComboFade{from{opacity:.2;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){
- .product-page-premium .rope-combo-offer:before,.product-page-premium .rope-combo-imgs img{animation:none}
+ .product-page-premium .rope-combo-offer:before,.product-page-premium .rope-combo-imgs img,.product-page-premium .rope-combo-imgs img.rope-combo-watch-img{animation:none}
 }
 
 /* Cart combo dual thumbnails: Rope Belt + watch side by side */

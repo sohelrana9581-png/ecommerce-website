@@ -1351,3 +1351,15 @@ img{max-width:100%}
 .product-page-premium .rope-combo-price strong{font-size:30px}
 .product-page-premium .rope-combo-save{padding:4px 10px;border-radius:999px;background:#e7f6ee;color:#0f7a4d;font-size:12.5px;font-weight:900;border:1px solid #bfe6d2}
 @media(max-width:720px){.product-page-premium .rope-combo-head h2{font-size:20px}.product-page-premium .rope-combo-kicker{font-size:13px}}
+
+/* Combo offer eye-catching (owner 2027-01-02) */
+.product-page-premium .rope-combo-offer{border:2px solid #f3d98b;background:radial-gradient(120% 140% at 15% 0%,#3a2c10 0%,transparent 55%),linear-gradient(150deg,#101827,#1d2740 55%,#33270f);box-shadow:0 20px 44px rgba(20,27,42,.38),0 0 0 4px rgba(243,217,139,.14),inset 0 1px 0 rgba(255,255,255,.12)}
+.product-page-premium .rope-combo-kicker{background:linear-gradient(90deg,#e11d48,#f59e0b 55%,#f3d98b);color:#fff;font-size:15px;padding:8px 18px;box-shadow:0 8px 20px rgba(225,29,72,.4);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.product-page-premium .rope-combo-head h2{font-size:26px;line-height:1.4;margin:12px 0 8px}
+.product-page-premium .rope-combo-bigprice{display:inline-block;font-size:34px;font-weight:950;color:#ffd75e;text-shadow:0 2px 14px rgba(255,183,0,.45);white-space:nowrap}
+.product-page-premium .rope-combo-sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px!important;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(243,217,139,.35);color:#ffe9a8!important;font-size:14px!important;font-weight:800}
+.product-page-premium .rope-combo-sub span{color:#f3d98b}
+.product-page-premium .rope-combo-price strong{font-size:34px}
+.product-page-premium .rope-combo-save{background:linear-gradient(90deg,#0f7a4d,#16a35f);color:#fff;border:none;box-shadow:0 6px 14px rgba(15,122,77,.35)}
+@media(max-width:720px){.product-page-premium .rope-combo-head h2{font-size:21px}.product-page-premium .rope-combo-bigprice{font-size:28px}.product-page-premium .rope-combo-kicker{font-size:13.5px;padding:7px 14px}.product-page-premium .rope-combo-sub{font-size:13px!important}.product-page-premium .rope-combo-price strong{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.product-page-premium .rope-combo-kicker{animation:none}}

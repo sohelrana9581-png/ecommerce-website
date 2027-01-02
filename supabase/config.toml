@@ -1,2 +1,5 @@
 [functions.tiktok-events]
 verify_jwt = false
+
+[functions.steadfast-courier]
+verify_jwt = true

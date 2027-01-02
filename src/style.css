@@ -1244,22 +1244,37 @@ img{max-width:100%}
  .product-page-premium .premium-buy-row .premium-buy,.product-page-premium .premium-buy-row .premium-add{min-height:56px!important;font-size:15px!important;padding:10px 8px!important}
 }
 
-/* Rope Belt page: optional watch combo, secondary to Buy Now (owner request 2027-01-01).
-   Main target is selling Rope Belt alone; combo cards sit below the buy row. */
-.product-page-premium .rope-combo-offer{margin:18px 0 4px;padding:18px;border:1.5px dashed #d9b45c;border-radius:18px;background:linear-gradient(145deg,#fffaf0,#fff4d6)}
-.product-page-premium .rope-combo-head h2{margin:0 0 6px;font-size:19px;font-weight:850;color:#1a2332}
-.product-page-premium .rope-combo-head p{margin:0 0 14px;font-size:13.5px;line-height:1.65;color:#5b6472}
-.product-page-premium .rope-combo-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.product-page-premium .rope-combo-card{display:grid;gap:3px;padding:14px 16px;border-radius:14px;background:#fff;border:1.5px solid #ecd9a3;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.product-page-premium .rope-combo-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(217,180,92,.35)}
-.product-page-premium .rope-combo-tag{font-size:13px;font-weight:750;color:#1a2332}
-.product-page-premium .rope-combo-card strong{font-size:24px;font-weight:900;color:#0f7a4d}
-.product-page-premium .rope-combo-card del{font-size:13px;color:#a0a0a0}
-.product-page-premium .rope-combo-cta{margin-top:6px;font-size:13px;font-weight:800;color:#b07d1e}
+/* Rope Belt page: optional watch combo with images, secondary to Buy Now.
+   Main target is selling Rope Belt alone; combo cards sit below the buy row.
+   Combo products are hidden from home/listing grids; ordering stays via this panel. */
+.product-page-premium .rope-combo-offer{margin:18px 0 4px;padding:20px;border:1.5px solid #d9b45c;border-radius:20px;background:linear-gradient(150deg,#141b2a,#1d2740 55%,#2a2113);box-shadow:0 16px 36px rgba(20,27,42,.28);position:relative;overflow:hidden}
+.product-page-premium .rope-combo-offer:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,215,130,.14) 48%,transparent 62%);transform:translateX(-120%);animation:ropeComboShine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes ropeComboShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.product-page-premium .rope-combo-head{position:relative}
+.product-page-premium .rope-combo-kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:linear-gradient(90deg,#d9b45c,#f3d98b);color:#241a05;font-size:13px;font-weight:900}
+.product-page-premium .rope-combo-head h2{margin:10px 0 6px;font-size:20px;line-height:1.45;font-weight:850;color:#fff}
+.product-page-premium .rope-combo-head p{margin:0 0 16px;font-size:13.5px;line-height:1.65;color:#c8d0de}
+.product-page-premium .rope-combo-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.product-page-premium .rope-combo-card{display:grid;gap:8px;padding:14px;border-radius:16px;background:rgba(255,255,255,.97);border:1.5px solid #ecd9a3;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.product-page-premium .rope-combo-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(217,180,92,.45)}
+.product-page-premium .rope-combo-imgs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.product-page-premium .rope-combo-imgs img{width:100%;height:118px;object-fit:cover;border-radius:11px;animation:ropeComboFloat 4.5s ease-in-out infinite}
+.product-page-premium .rope-combo-imgs img:last-child{animation-delay:1.2s}
+@keyframes ropeComboFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.product-page-premium .rope-combo-plus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#d9b45c,#f3d98b);color:#241a05;font-size:19px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.3);z-index:1}
+.product-page-premium .rope-combo-tag{font-size:14px;font-weight:800;color:#1a2332}
+.product-page-premium .rope-combo-price{display:flex;align-items:baseline;gap:9px}
+.product-page-premium .rope-combo-price strong{font-size:26px;font-weight:900;color:#0f7a4d}
+.product-page-premium .rope-combo-price del{font-size:14px;color:#9aa3b2}
+.product-page-premium .rope-combo-cta{display:block;text-align:center;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,#0f7a4d,#16a35f);color:#fff;font-size:15px;font-weight:900;box-shadow:0 10px 22px rgba(15,122,77,.35)}
 @media(max-width:720px){
- .product-page-premium .rope-combo-offer{padding:14px}
- .product-page-premium .rope-combo-head h2{font-size:17px}
+ .product-page-premium .rope-combo-offer{padding:15px}
+ .product-page-premium .rope-combo-head h2{font-size:17.5px}
  .product-page-premium .rope-combo-cards{grid-template-columns:1fr}
+ .product-page-premium .rope-combo-imgs img{height:132px}
+}
+@media(prefers-reduced-motion:reduce){
+ .product-page-premium .rope-combo-offer:before,.product-page-premium .rope-combo-imgs img{animation:none}
 }
 
 /* Cart combo dual thumbnails: Rope Belt + watch side by side */

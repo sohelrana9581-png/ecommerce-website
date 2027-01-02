@@ -12,7 +12,7 @@ export default defineConfig({
           return { code: `import "./admin-orders-premium.css";\nimport "./admin-orders-zoom.css";\nimport "./premium-ui.css";\n${code}`, map: null };
         }
         if (normalized.endsWith("/src/main.jsx")) {
-          return { code: `${code}\nimport "./premium-ui.css";`, map: null };
+          return { code: `${code}\nimport "./premium-ui.css";\nimport "./seo.js";`, map: null };
         }
       },
     },

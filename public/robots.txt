@@ -2,5 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /order-success
+Disallow: /search
+Disallow: /track-order
 
 Sitemap: https://esyshopbd.site/sitemap.xml
